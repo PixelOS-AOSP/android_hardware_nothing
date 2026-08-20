@@ -60,7 +60,8 @@ public final class SettingsManager {
     }
 
     public static int getGlyphBrightnessSetting() {
-        int d = 3; if ("white".equals(FileUtils.readLine("/mnt/vendor/persist/color"))) d = 2;
+        String colorPath = ResourceUtils.getString("glyph_settings_paths_color_absolute");
+        int d = "white".equals(FileUtils.readLine(colorPath)) ? 2 : 3;
         return PreferenceManager.getDefaultSharedPreferences(context)
                 .getInt(Constants.GLYPH_BRIGHTNESS, d);
     }
