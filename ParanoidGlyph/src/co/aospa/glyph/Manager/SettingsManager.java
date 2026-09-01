@@ -17,6 +17,7 @@
 package co.aospa.glyph.Manager;
 
 import android.content.Context;
+import android.os.SystemProperties;
 import android.provider.Settings;
 import android.util.Log;
 
@@ -60,8 +61,12 @@ public final class SettingsManager {
     }
 
     public static int getGlyphBrightnessSetting() {
-        String colorPath = ResourceUtils.getString("glyph_settings_paths_color_absolute");
-        int d = "white".equals(FileUtils.readLine(colorPath)) ? 2 : 3;
+        String color = SystemProperties.get(Constants.GLYPH_DEVICE_COLOR, "");
+        if (color.isEmpty()) {
+            String colorPath = ResourceUtils.getString("glyph_settings_paths_color_absolute");
+            color = FileUtils.readLine(colorPath);
+        }
+        int d = "white".equals(color) ? 2 : 3;
         return PreferenceManager.getDefaultSharedPreferences(context)
                 .getInt(Constants.GLYPH_BRIGHTNESS, d);
     }

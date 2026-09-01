@@ -56,6 +56,7 @@ android_app {
     required: [
         "privapp_whitelist_co.aospa.glyph.xml",
         "whitelist_co.aospa.glyph.xml",
+        "glyph-color",
     ],
 }
 
@@ -71,4 +72,19 @@ prebuilt_etc {
     src: "permissions/whitelist_co.aospa.glyph.xml",
     sub_dir: "sysconfig",
     system_ext_specific: true,
+}
+
+cc_binary {
+    name: "glyph-color",
+    srcs: [
+        "glyph-color.cpp",
+    ],
+    vendor: true,
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+    init_rc: [
+        "glyph-color.rc",
+    ],
 }

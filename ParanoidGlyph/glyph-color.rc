@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+service vendor.glyph-color /vendor/bin/glyph-color
+    class late_start
+    oneshot
